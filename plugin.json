@@ -2,6 +2,9 @@
     "id": "com.lifology.googlemeet",
     "name": "Google Meet",
     "description": "Start a real Google Meet meeting from a channel. Everyone who clicks the posted link joins the same meeting.",
+    "homepage_url": "https://github.com/tharunpkarun/mattermost-plugin-google-meet",
+    "support_url": "https://github.com/tharunpkarun/mattermost-plugin-google-meet/issues",
+    "release_notes_url": "https://github.com/tharunpkarun/mattermost-plugin-google-meet/blob/main/CHANGELOG.md",
     "version": "1.0.1",
     "min_server_version": "9.0.0",
     "server": {
@@ -33,9 +36,18 @@
                 "type": "radio",
                 "default": "OPEN",
                 "options": [
-                    {"display_name": "Anyone with the link", "value": "OPEN"},
-                    {"display_name": "Host's organisation and invited users", "value": "TRUSTED"},
-                    {"display_name": "Only invited users", "value": "RESTRICTED"}
+                    {
+                        "display_name": "Anyone with the link",
+                        "value": "OPEN"
+                    },
+                    {
+                        "display_name": "Host's organisation and invited users",
+                        "value": "TRUSTED"
+                    },
+                    {
+                        "display_name": "Only invited users",
+                        "value": "RESTRICTED"
+                    }
                 ]
             }
         ]

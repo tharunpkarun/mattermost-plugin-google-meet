@@ -1,4 +1,4 @@
-module github.com/lifology/mattermost-plugin-google-meet/server
+module github.com/tharunpkarun/mattermost-plugin-google-meet/server
 
 go 1.26.12
 

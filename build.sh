@@ -8,7 +8,7 @@ VER=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' plugin.json | head -1)
 
 docker run --rm -v "$PWD/server":/src -w /src -e CGO_ENABLED=0 -e GOOS=linux -e GOARCH=amd64 \
   golang:1.26 sh -c '
-    [ -f go.mod ] || go mod init github.com/lifology/mattermost-plugin-google-meet/server
+    [ -f go.mod ] || go mod init github.com/tharunpkarun/mattermost-plugin-google-meet/server
     go get github.com/mattermost/mattermost/server/public@latest golang.org/x/oauth2@latest
     go mod tidy
     go vet ./...

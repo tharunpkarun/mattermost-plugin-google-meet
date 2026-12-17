@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Google Meet for Mattermost icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2D5BD8"/>
+      <stop offset="1" stop-color="#1B2F6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- chat bubble -->
+  <path d="M60 52 H196 C209 52 220 63 220 76 V160 C220 173 209 184 196 184 H120 L84 214 V184 H60 C47 184 36 173 36 160 V76 C36 63 47 52 60 52 Z" fill="#FFFFFF"/>
+  <!-- video camera -->
+  <rect x="66" y="88" width="88" height="60" rx="12" fill="#1F9D6B"/>
+  <path d="M154 108 L188 90 C192 88 196 90 196 95 V141 C196 146 192 148 188 146 L154 128 Z" fill="#1F9D6B"/>
+  <circle cx="90" cy="108" r="7" fill="#FFFFFF"/>
+</svg>

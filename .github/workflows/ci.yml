@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - name: Vet
+        working-directory: server
+        run: go vet ./...
+
+      - name: Build server
+        working-directory: server
+        env:
+          GOOS: linux
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: go build -trimpath -ldflags "-s -w" -o dist/plugin-linux-amd64 .
+
+      - name: Check webapp bundle
+        run: node --check webapp/dist/main.js
+
+      - name: Package
+        id: package
+        run: |
+          ID=$(jq -r .id plugin.json)
+          VER=$(jq -r .version plugin.json)
+          mkdir -p "bundle/$ID/server/dist" "bundle/$ID/webapp/dist" dist
+          cp plugin.json "bundle/$ID/"
+          cp server/dist/plugin-linux-amd64 "bundle/$ID/server/dist/"
+          cp webapp/dist/main.js "bundle/$ID/webapp/dist/"
+          tar -C bundle -czf "dist/$ID-$VER.tar.gz" "$ID"
+          echo "file=dist/$ID-$VER.tar.gz" >> "$GITHUB_OUTPUT"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-bundle
+          path: ${{ steps.package.outputs.file }}
+
+      - name: Check tag matches plugin.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "${GITHUB_REF_NAME#v}" = "${{ steps.package.outputs.version }}"
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## "v" " {p=1; next} /^## / {p=0} p' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" "${{ steps.package.outputs.file }}" --title "$GITHUB_REF_NAME" --notes "$NOTES" \
+            || gh release upload "$GITHUB_REF_NAME" "${{ steps.package.outputs.file }}" --clobber
