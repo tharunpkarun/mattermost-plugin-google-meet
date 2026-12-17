@@ -1,0 +1,43 @@
+{
+    "id": "com.lifology.googlemeet",
+    "name": "Google Meet",
+    "description": "Start a real Google Meet meeting from a channel. Everyone who clicks the posted link joins the same meeting.",
+    "version": "1.0.0",
+    "min_server_version": "9.0.0",
+    "server": {
+        "executables": {
+            "linux-amd64": "server/dist/plugin-linux-amd64"
+        }
+    },
+    "webapp": {
+        "bundle_path": "webapp/dist/main.js"
+    },
+    "settings_schema": {
+        "header": "Create an OAuth client (type: Web application) in Google Cloud with the Google Meet REST API enabled. Authorised redirect URI: https://<your Mattermost site>/plugins/com.lifology.googlemeet/oauth/complete",
+        "settings": [
+            {
+                "key": "GoogleClientID",
+                "display_name": "Google OAuth Client ID",
+                "type": "text",
+                "help_text": "From Google Cloud Console > APIs & Services > Credentials."
+            },
+            {
+                "key": "GoogleClientSecret",
+                "display_name": "Google OAuth Client Secret",
+                "type": "text",
+                "secret": true
+            },
+            {
+                "key": "AccessType",
+                "display_name": "Who can join without knocking",
+                "type": "radio",
+                "default": "OPEN",
+                "options": [
+                    {"display_name": "Anyone with the link", "value": "OPEN"},
+                    {"display_name": "Host's organisation and invited users", "value": "TRUSTED"},
+                    {"display_name": "Only invited users", "value": "RESTRICTED"}
+                ]
+            }
+        ]
+    }
+}
